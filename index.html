@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FOOD EXPRESS 🍔</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container
+      </div>
+      <nav>
+        <button class="nav-btn active" data-section="menu">Menyu</button>
+        <button class="nav-btn" data-section="cart">
+          Savat <span id="cart-count" class="badge">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Menyu bo'limi -->
+    <section id="menu-section" class="section active">
+      <h1 class="section-title">Taomlar katalogi</h1>
+      
+      <div class="filters">
+        <button class="filter-btn active" data-category="all">Barchasi</button>
+        <button class="filter-btn" data-category="burger">Burgerlar</button>
+        <button class="filter-btn" data-category="pizza">Pitsalar</button>
+        <button class="filter-btn" data-category="lavash">Lavashlar</button>
+        <button class="filter-btn" data-category="drink">Ichimliklar</button>
+        <button class="filter-btn" data-category="dessert">Shirinliklar</button>
+      </div>">
+      <div class="logo">
+        <span class="logo-icon">🍔</span>
+        <span>FOOD EXPRESS</span>
+
+      <div id="products-grid" class="products-grid">
+        <!-- Mahsulotlar JS orqali yuklanadi -->
+      </div>
+    </section>
+
+    <!-- Savat bo'limi -->
+    <section id="cart-section" class="section">
+      <h1 class="section-title">Savat</h1>
+      
+      <div id="cart-empty" class="empty-cart">
+        <div class="empty-icon">🛒</div>
+        <p>Savat bo'sh</p>
+        <button class="btn primary" onclick="showSection('menu')">Menyuga o'tish</button>
+      </div>
+
+      <div id="cart-content" class="cart-content hidden">
+        <div id="cart-items" class="cart-items"></div>
+        
+        <div class="cart-summary">
+          <div class="summary-row">
+            <span>Jami:</span>
+            <strong id="cart-total">0 so'm</strong>
+          </div>
+          <button class="btn primary full" id="checkout-btn">Buyurtma berish</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Buyurtma modal -->
+  <div id="order-modal" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close" id="close-modal">&times;</button>
+      <h2>Buyurtma berish</h2>
+      
+      <form id="order-form">
+        <div class="form-group">
+          <label>Ismingiz</label>
+          <input type="text" id="customer-name" required placeholder="Ismingizni kiriting">
+        </div>
+        <div class="form-group">
+          <label>Telefon raqam</label>
+          <input type="tel" id="customer-phone" required placeholder="+998 90 123 45 67">
+        </div>
+        <div class="form-group">
+          <label>Manzil</label>
+          <textarea id="customer-address" required placeholder="Yetkazib berish manzili" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Izoh (ixtiyoriy)</label>
+          <textarea id="customer-note" placeholder="Qo'shimcha izoh..." rows="2"></textarea>
+        </div>
+        
+        <div class="order-total">
+          Jami: <strong id="modal-total">0 so'm</strong>
+        </div>
+        
+        <button type="submit" class="btn primary full">Buyurtmani tasdiqlash</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Muvaffaqiyatli buyurtma -->
+  <div id="success-modal" class="modal hidden">
+    <div class="modal-content success">
+      <div class="success-icon">✅</div>
+      <h2>Buyurtma qabul qilindi!</h2>
+      <p id="order-number"></p>
+      <p>Tez orada siz bilan bog'lanamiz.</p>
+      <button class="btn primary" id="success-ok">Yopish</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
